@@ -1,0 +1,16 @@
+body {
+    /* background-color: green; */
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.primary-buttons {
+    gap: 8px;
+    display: flex;
+    justify-content: center;
+}
