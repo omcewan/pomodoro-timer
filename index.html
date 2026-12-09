@@ -1,15 +1,27 @@
-<html>
+<!doctype html>
+<html lang="en">
 	<head>
-		<link rel="stylesheet" href="css/style.css" />
-		<script src="js/app.js"></script>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="theme-color" content="#111827" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+		<link rel="stylesheet" href="/src/css/style.css" />
+		<title>Focus Flow | Pomodoro Timer</title>
 	</head>
 	<body>
-		<div id="app">
+		<header>
+			<h2>Focus Flow</h2>
+			<span>
+				<i class="fa-solid fa-gear"></i>
+			</span>
+		</header>
+		<main id="app">
+			<!-- Build your Pomodoro interface here -->
 			<div>
-				<h1>Pomodoro</h1>
+				<h1>Time To Focus</h1>
 			</div>
 			<div class="primary-buttons">
-				<button>Focus</button>
+				<button>Focus</button>ß
 				<button>Short Break</button>
 				<button>Long Break</button>
 			</div>
@@ -23,6 +35,8 @@
 				<button>Stop</button>
 				<button>Reset</button>
 			</div>
-		</div>
+		</main>
+
+		<script type="module" src="/src/main.js"></script>
 	</body>
 </html>

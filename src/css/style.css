@@ -1,0 +1,28 @@
+header {
+	display: flex;
+	justify-content: space-between;
+	border-bottom: 4px solid gray;
+}
+
+header span {
+	font-size: 24px;
+	padding: 19.92px 0px 19.92px 0px;
+}
+
+#app {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	margin: 150px;
+}
+
+#timer {
+	font-size: 100px;
+}
+
+.primary-buttons {
+	gap: 8px;
+	display: flex;
+	justify-content: center;
+}
