@@ -1,0 +1,17 @@
+#app {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 150px;
+}
+
+#timer {
+    font-size: 100px;
+}
+
+.primary-buttons {
+    gap: 8px;
+    display: flex;
+    justify-content: center;
+}
