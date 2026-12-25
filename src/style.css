@@ -64,11 +64,11 @@ footer h4 {
 	margin: 150px;
 }
 
-#mode-button-focus {
+#focus-btn {
 	background-color: var(--accent);
 }
 
-#function-button-start {
+#start-btn {
 	background-color: var(--accent-hover);
 }
 
