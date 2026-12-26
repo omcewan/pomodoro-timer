@@ -4,46 +4,49 @@
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="theme-color" content="#111827" />
-		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+			integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+			crossorigin="anonymous"
+			referrerpolicy="no-referrer"
+		/>
 		<title>Focus Flow | Pomodoro Timer</title>
 	</head>
 	<body>
 		<header>
-			<h2> 
+			<h2>
 				<i class="fa-solid fa-stopwatch"></i>
 				FOCUS FLOW
 			</h2>
-			<span>
-				<i class="fa-solid fa-gear settings"></i>
-			</span>
+			<button id="settings-btn" type="button" aria-label="Open settings">
+				<i class="fa-solid fa-gear settings" aria-hidden="true"></i>
+			</button>
 		</header>
 		<main id="app">
 			<!-- Build your Pomodoro interface here -->
 			<div>
 				<h1>Time To Focus</h1>
 			</div>
-			<div class="mode-buttons">
-				<button id="focus-btn">Focus</button>
-				<button id="short-break-btn">Short Break</button>
-				<button id="long-break-btn">Long Break</button>
+			<div class="button-group">
+				<button id="focus-btn" aria-pressed="true">Focus</button>
+				<button id="short-break-btn" aria-pressed="false">Short Break</button>
+				<button id="long-break-btn" aria-pressed="false">Long Break</button>
 			</div>
 			<div id="circle">
-				<div id="timer">
-					<!-- 25
-					<span>:</span>
-					00 -->
+				<time id="timer-display" aria-label="25 minutes remaining">
 					25:00
-				</div>
+				</time>
 				<h3>FOCUS SESSION</h3>
 			</div>
-			<div class="timer-buttons">
+			<div>
 				<button id="start-btn">
 					<i class="fa-regular fa-circle-play"></i>
 					Start
 				</button>
-				<button id="stop-btn">
-					<i class="fa-regular fa-circle-stop"></i>
-					Stop
+				<button id="pause-btn">
+					<i class="fa-regular fa-circle-pause"></i>
+					Pause
 				</button>
 				<button id="reset-btn">
 					<i class="fa-solid fa-rotate-left"></i>
@@ -54,7 +57,8 @@
 		<footer>
 			<div class="footer-title">
 				<h4>Completed sessions</h4>
-				<h3 id="session-count">0
+				<h3 id="session-count">
+					0
 					<span>/</span>
 					4
 				</h3>

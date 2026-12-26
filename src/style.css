@@ -18,7 +18,9 @@
 
 body {
 	margin: 0;
-	min-height: 100vh;
+	min-height: 100dvh;
+	display: flex;
+	flex-direction: column;
 	background: var(--bg-primary);
 	color: var(--text-primary);
 }
@@ -38,15 +40,6 @@ header h2 i {
 	color: var(--accent-hover);
 }
 
-header span {
-	font-size: 24px;
-	padding: 19.92px 0px 19.92px 0px;
-}
-
-header span i {
-	color: var(--text-secondary);
-}
-
 footer {
 	flex-direction: column;
 	border-top: 2px solid var(--border);
@@ -56,110 +49,83 @@ footer h4 {
 	color: var(--text-secondary);
 }
 
+button {
+	border: none;
+	border-radius: 10px;
+	padding: 12px 20px;
+	background: var(--bg-secondary);
+	color: var(--text-primary);
+	font: inherit;
+	cursor: pointer;
+	transition:
+		background-color 0.2s ease,
+		transform 0.2s ease;
+}
+
+button:hover {
+	background: var(--accent-hover);
+	transform: translateY(-2px);
+}
+
+button:focus-visible {
+	outline: 3px solid var(--text-primary);
+	outline-offset: 4px;
+}
+
+button:active {
+	transform: translateY(0);
+}
+
+button[aria-pressed="true"] {
+    background: var(--accent-hover);
+}
+
 #app {
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
 	align-items: center;
-	margin: 150px;
-}
 
-#focus-btn,
-#short-break-btn,
-#long-break-btn {
-	cursor: pointer;
-	transition:
-		background-color 0.3s ease,
-		transform 0.3s ease;
-}
-
-#focus-btn:hover,
-#short-break-btn:hover,
-#long-break-btn:hover {
-	background-color: var(--accent-hover);
-	transform: translateY(-2px);
-}
-
-#focus-btn:focus,
-#short-break-btn:focus,
-#long-break-btn:focus {
-	background-color: var(--accent);
-	transform: translateY(-2px);
-}
-
-#start-btn,
-#stop-btn,
-#reset-btn {
-	cursor: pointer;
-	transition:
-		background-color 0.3s ease,
-		transform 0.3s ease;
-}
-
-#start-btn:hover,
-#stop-btn:hover,
-#reset-btn:hover {
-	background-color: var(--accent-hover);
-	transform: translateY(-2px);
-}
-
-#start-btn:focus,
-#stop-btn:focus,
-#reset-btn:focus {
-	background-color: var(--accent);
-	transform: translateY(-2px);
+	width: min(100% - 32px, 500px);
+	flex: 1;
+	padding: 24px 0;
+	margin: 0 auto;
 }
 
 #circle {
 	display: flex;
 	justify-content: center;
-	flex-direction: column;
 	align-items: center;
-	width: 400px;
-	height: 400px;
+	flex-direction: column;
+
+	width: clamp(240px, 65vw, 360px);
+	aspect-ratio: 1;
+
 	border-radius: 50%;
-	border: 15px solid var(--accent);
-	margin: 40px;
+	border: 12px solid var(--accent);
+	margin: 32px auto;
 }
 
 #circle h3 {
 	color: var(--text-secondary);
 }
 
-#timer {
-	color: var(--text-primary);
-	font-size: 100px;
+#timer-display {
+	font-size: clamp(48px, 12vw, 80px);
+	font-variant-numeric: tabular-nums;
 }
 
-.mode-buttons {
-	gap: 8px;
+#settings-btn {
+	background: transparent;
+	font-size: 24px;
+	color: var(--text-secondary);
+}
+
+.button-group {
 	display: flex;
 	justify-content: center;
-}
-
-.mode-buttons button {
-	border: none;
-	border-radius: 10px;
-	width: 90px;
-	height: 30px;
-	background-color: var(--border);
-	color: var(--text-primary);
-}
-
-.timer-buttons {
+	flex-wrap: wrap;
 	gap: 8px;
-	display: flex;
-	justify-content: center;
-}
-
-.timer-buttons button {
-	border: none;
-	border-radius: 10px;
-	width: 100px;
-	height: 50px;
-	background-color: var(--border);
-	color: var(--text-primary);
-	font-size: 20px;
 }
 
 .footer-title {
