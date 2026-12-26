@@ -1,0 +1,143 @@
+:root {
+	font-family: Inter, system-ui, sans-serif;
+
+	color-scheme: dark;
+
+	--bg-primary: #111827;
+	--bg-secondary: #1f2937;
+	--text-primary: #f9fafb;
+	--text-secondary: #9ca3af;
+	--accent: #8b5cf6;
+	--accent-hover: #7c3aed;
+	--border: #374151;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	min-height: 100dvh;
+	display: flex;
+	flex-direction: column;
+	background: var(--bg-primary);
+	color: var(--text-primary);
+}
+
+header,
+footer {
+	display: flex;
+	justify-content: space-between;
+	margin: 0px 20px;
+}
+
+header {
+	border-bottom: 2px solid var(--border);
+}
+
+header h2 i {
+	color: var(--accent-hover);
+}
+
+footer {
+	flex-direction: column;
+	border-top: 2px solid var(--border);
+}
+
+footer h4 {
+	color: var(--text-secondary);
+}
+
+button {
+	border: none;
+	border-radius: 10px;
+	padding: 12px 20px;
+	background: var(--bg-secondary);
+	color: var(--text-primary);
+	font: inherit;
+	cursor: pointer;
+	transition:
+		background-color 0.2s ease,
+		transform 0.2s ease;
+}
+
+button:hover {
+	background: var(--accent-hover);
+	transform: translateY(-2px);
+}
+
+button:focus-visible {
+	outline: 3px solid var(--text-primary);
+	outline-offset: 4px;
+}
+
+button:active {
+	transform: translateY(0);
+}
+
+button[aria-pressed="true"] {
+    background: var(--accent-hover);
+}
+
+#app {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+
+	width: min(100% - 32px, 500px);
+	flex: 1;
+	padding: 24px 0;
+	margin: 0 auto;
+}
+
+#circle {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-direction: column;
+
+	width: clamp(240px, 65vw, 360px);
+	aspect-ratio: 1;
+
+	border-radius: 50%;
+	border: 12px solid var(--accent);
+	margin: 32px auto;
+}
+
+#circle h3 {
+	color: var(--text-secondary);
+}
+
+#timer-display {
+	font-size: clamp(48px, 12vw, 80px);
+	font-variant-numeric: tabular-nums;
+}
+
+#settings-btn {
+	background: transparent;
+	font-size: 24px;
+	color: var(--text-secondary);
+}
+
+.button-group {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.footer-title {
+	display: flex;
+	justify-content: space-between;
+}
+
+.completed-sessions {
+	display: flex;
+	justify-content: center;
+}
+
+.completed-sessions i {
+	color: var(--text-secondary);
+}
