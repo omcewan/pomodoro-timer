@@ -1,6 +1,7 @@
 export class Timer {
 	#duration;
 	#remainingMs;
+	#lastDisplayedSecond = null;
 	#intervalId = null;
 	#endTime = null;
 	#running = false;
@@ -23,11 +24,11 @@ export class Timer {
 	}
 
 	start() {
-		if (this.#intervalId) {
+		if (this.#intervalId || this.isRunning()) {
 			return;
 		}
 
-        this.#running = true;
+		this.#running = true;
 		this.#endTime = Date.now() + this.#remainingMs;
 
 		this.#intervalId = setInterval(() => {
@@ -40,16 +41,26 @@ export class Timer {
 			return;
 		}
 
-        this.#running = false;
-		this.#remainingMs = this.#calculateRemaining();
-		this.#clearInterval();
+		this.reset({ paused: true });
 	}
 
-	reset() {
-		this.#remainingMs = this.#duration * 1000;
-		this.#endTime = null;
-		this.#running = false;
+	reset(options = {}) {
 		this.#clearInterval();
+		this.#running = false;
+
+		if (options.paused) {
+			this.#remainingMs = this.#calculateRemaining();
+			return;
+		}
+
+		if (options.completed) {
+			this.#endTime = null;
+			return;
+		}
+
+		this.#remainingMs = this.#duration * 1000;
+		this.#lastDisplayedSecond = null;
+		this.#endTime = null;
 	}
 
 	getRemaining() {
@@ -69,13 +80,14 @@ export class Timer {
 		const remainingSeconds = this.getRemaining();
 		const completed = this.#remainingMs === 0;
 
-        this.#onTick(remainingSeconds);
+		if (this.remainingSeconds != this.#lastDisplayedSecond) {
+			this.#lastDisplayedSecond = this.remainingSeconds;
+			this.#onTick(remainingSeconds);
+		}
 
 		if (completed) {
-			this.#clearInterval();
-			this.#running = false;
-			this.#endTime = null;
-            this.#onComplete();
+			this.reset({ completed: true });
+			this.#onComplete();
 		}
 	}
 
