@@ -12,7 +12,7 @@ export class Timer {
 		duration = 25 * 60,
 		onTick = () => {},
 		onComplete = () => {},
-	}) {
+	} = {}) {
 		if (!Number.isFinite(duration) || duration <= 0) {
 			throw new RangeError("Duration must be a positive finite number");
 		}
@@ -24,7 +24,7 @@ export class Timer {
 	}
 
 	start() {
-		if (this.#intervalId || this.isRunning()) {
+		if (this.isRunning() || this.#remainingMs <= 0) {
 			return;
 		}
 
@@ -37,34 +37,33 @@ export class Timer {
 	}
 
 	pause() {
-		if (!this.#intervalId) {
+		if (!this.isRunning()) {
 			return;
 		}
 
-		this.reset({ paused: true });
+		this.#remainingMs = this.#calculateRemaining();
+
+		if (this.#remainingMs === 0) {
+			this.#complete();
+			return;
+		}
+
+		this.#stop();
 	}
 
-	reset(options = {}) {
-		this.#clearInterval();
-		this.#running = false;
-
-		if (options.paused) {
-			this.#remainingMs = this.#calculateRemaining();
-			return;
-		}
-
-		if (options.completed) {
-			this.#endTime = null;
-			return;
-		}
+	reset() {
+		this.#stop();
 
 		this.#remainingMs = this.#duration * 1000;
-		this.#lastDisplayedSecond = null;
-		this.#endTime = null;
+
+		const remainingSeconds = this.#calculateRemainingSeconds(this.#remainingMs);
+
+		this.#lastDisplayedSecond = remainingSeconds;
+		this.#onTick(remainingSeconds);
 	}
 
 	getRemaining() {
-		return Math.ceil(this.#calculateRemaining() / 1000);
+		return this.#calculateRemainingSeconds(this.#calculateRemaining());
 	}
 
 	isRunning() {
@@ -77,22 +76,23 @@ export class Timer {
 		}
 
 		this.#remainingMs = this.#calculateRemaining();
-		const remainingSeconds = this.getRemaining();
 		const completed = this.#remainingMs === 0;
 
-		if (this.remainingSeconds != this.#lastDisplayedSecond) {
-			this.#lastDisplayedSecond = this.remainingSeconds;
-			this.#onTick(remainingSeconds);
+		if (completed) {
+			this.#complete();
+			return;
 		}
 
-		if (completed) {
-			this.reset({ completed: true });
-			this.#onComplete();
+		const remainingSeconds = this.#calculateRemainingSeconds(this.#remainingMs);
+
+		if (remainingSeconds !== this.#lastDisplayedSecond) {
+			this.#lastDisplayedSecond = remainingSeconds;
+			this.#onTick(remainingSeconds);
 		}
 	}
 
 	#clearInterval() {
-		if (!this.#intervalId) {
+		if (this.#intervalId === null) {
 			return;
 		}
 
@@ -106,5 +106,27 @@ export class Timer {
 		}
 
 		return Math.max(0, this.#endTime - Date.now());
+	}
+
+	#calculateRemainingSeconds(remainingMs) {
+		return Math.ceil(remainingMs / 1000);
+	}
+
+	#stop() {
+		this.#clearInterval();
+		this.#running = false;
+		this.#endTime = null;
+	}
+
+	#complete() {
+		this.#remainingMs = 0;
+		this.#stop();
+
+		if (this.#lastDisplayedSecond !== 0) {
+			this.#lastDisplayedSecond = 0;
+			this.#onTick(0);
+		}
+
+		this.#onComplete();
 	}
 }
