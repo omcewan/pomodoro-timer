@@ -14,7 +14,7 @@ export class Timer {
 		onComplete = () => {},
 	} = {}) {
 		if (!Number.isFinite(duration) || duration <= 0) {
-			throw new RangeError("Duration must be a positive finite number");
+			throw new RangeError('Duration must be a positive finite number');
 		}
 
 		this.#duration = duration;

@@ -1,8 +1,8 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
-import { Timer } from "../js/timer.js";
+import { Timer } from '../js/timer.js';
 
-describe("Timer", () => {
+describe('Timer', () => {
 	let timer;
 	let onComplete;
 	let onTick;
@@ -25,22 +25,22 @@ describe("Timer", () => {
 		vi.useRealTimers();
 	});
 
-	describe("Initialization", () => {
-		it("initializes with the correct duration", () => {
+	describe('Initialization', () => {
+		it('initializes with the correct duration', () => {
 			expect(timer.getRemaining()).toBe(60);
 		});
 
-		it("initializes in a stopped state", () => {
+		it('initializes in a stopped state', () => {
 			expect(timer.isRunning()).toBe(false);
 		});
 
-		it("rejects negative durations", () => {
+		it('rejects negative durations', () => {
 			expect(() => {
 				new Timer({ duration: -10 });
 			}).toThrow(RangeError);
 		});
 
-		it("maintains independent timer instances", () => {
+		it('maintains independent timer instances', () => {
 			const secondTimer = new Timer({
 				duration: 120,
 			});
@@ -55,14 +55,14 @@ describe("Timer", () => {
 		});
 	});
 
-	describe("Start", () => {
-		it("changes the running state", () => {
+	describe('Start', () => {
+		it('changes the running state', () => {
 			timer.start();
 
 			expect(timer.isRunning()).toBe(true);
 		});
 
-		it("counts down correctly", () => {
+		it('counts down correctly', () => {
 			timer.start();
 
 			vi.advanceTimersByTime(5000);
@@ -70,7 +70,7 @@ describe("Timer", () => {
 			expect(timer.getRemaining()).toBe(55);
 		});
 
-		it("only allows one interval to be running", () => {
+		it('only allows one interval to be running', () => {
 			timer.start();
 			timer.start();
 			timer.start();
@@ -80,8 +80,8 @@ describe("Timer", () => {
 		});
 	});
 
-	describe("Pause", () => {
-		it("preserves the remaining time", () => {
+	describe('Pause', () => {
+		it('preserves the remaining time', () => {
 			timer.start();
 
 			vi.advanceTimersByTime(10000);
@@ -94,7 +94,7 @@ describe("Timer", () => {
 			expect(timer.isRunning()).toBe(false);
 		});
 
-		it("validates factional seconds", () => {
+		it('validates factional seconds', () => {
 			timer.start();
 
 			vi.advanceTimersByTime(400);
@@ -107,7 +107,7 @@ describe("Timer", () => {
 			expect(timer.getRemaining()).toBe(59);
 		});
 
-		it("completes when paused after expiration", () => {
+		it('completes when paused after expiration', () => {
 			const startTime = Date.now();
 
 			timer.start();
@@ -124,8 +124,8 @@ describe("Timer", () => {
 		});
 	});
 
-	describe("Resume", () => {
-		it("resumes from remaining time", () => {
+	describe('Resume', () => {
+		it('resumes from remaining time', () => {
 			timer.start();
 
 			vi.advanceTimersByTime(10000);
@@ -144,8 +144,8 @@ describe("Timer", () => {
 		});
 	});
 
-	describe("Reset", () => {
-		it("resets while timer is running", () => {
+	describe('Reset', () => {
+		it('resets while timer is running', () => {
 			timer.start();
 
 			vi.advanceTimersByTime(10000);
@@ -159,7 +159,7 @@ describe("Timer", () => {
 			expect(timer.isRunning()).toBe(false);
 		});
 
-		it("resets while timer is paused", () => {
+		it('resets while timer is paused', () => {
 			timer.start();
 
 			vi.advanceTimersByTime(10000);
@@ -175,7 +175,7 @@ describe("Timer", () => {
 			expect(timer.isRunning()).toBe(false);
 		});
 
-		it("can restart after completion and reset", () => {
+		it('can restart after completion and reset', () => {
 			timer.start();
 
 			vi.advanceTimersByTime(60000);
@@ -190,8 +190,8 @@ describe("Timer", () => {
 		});
 	});
 
-	describe("Callbacks", () => {
-		it("notifies listeners of seconds remainind", () => {
+	describe('Callbacks', () => {
+		it('notifies listeners of seconds remainind', () => {
 			timer.start();
 
 			vi.advanceTimersByTime(10000);
@@ -199,7 +199,7 @@ describe("Timer", () => {
 			expect(onTick).toHaveBeenCalledWith(50);
 		});
 
-		it("notifies listeners when reset", () => {
+		it('notifies listeners when reset', () => {
 			timer.start();
 
 			vi.advanceTimersByTime(10000);
@@ -209,7 +209,7 @@ describe("Timer", () => {
 			expect(onTick).toHaveBeenLastCalledWith(60);
 		});
 
-		it("only notifies when displayed seconds change", () => {
+		it('only notifies when displayed seconds change', () => {
 			timer.start();
 
 			vi.advanceTimersByTime(250);
@@ -227,8 +227,8 @@ describe("Timer", () => {
 		});
 	});
 
-	describe("Completion", () => {
-		it("time remaining is equal to 0", () => {
+	describe('Completion', () => {
+		it('time remaining is equal to 0', () => {
 			timer.start();
 
 			vi.advanceTimersByTime(60000);
@@ -237,7 +237,7 @@ describe("Timer", () => {
 			expect(timer.isRunning()).toBe(false);
 		});
 
-		it("calls onComplete exactly once", () => {
+		it('calls onComplete exactly once', () => {
 			timer.start();
 
 			vi.advanceTimersByTime(60000);
@@ -250,7 +250,7 @@ describe("Timer", () => {
 			expect(vi.getTimerCount()).toBe(0);
 		});
 
-		it("does not resart after completion", () => {
+		it('does not resart after completion', () => {
 			timer.start();
 
 			vi.advanceTimersByTime(60000);
@@ -264,7 +264,7 @@ describe("Timer", () => {
 			expect(vi.getTimerCount()).toBe(0);
 		});
 
-		it("stops before executing onComplete", () => {
+		it('stops before executing onComplete', () => {
 			const completed = vi.fn(() => {
 				expect(timer.isRunning()).toBe(false);
 				expect(timer.getRemaining()).toBe(0);
